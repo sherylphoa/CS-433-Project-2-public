@@ -1,0 +1,59 @@
+% Owner: A.  Target: about 0.75 page (Data and preprocessing + Evaluation design).
+% Every number below was checked against src/data.py on the cleaned data (Dec 7).
+\section{Data and evaluation}
+\label{sec:data}
+
+\paragraph{Data.} The supervising lab provided private data on 343 ant species from 90
+genera: four ecological traits (diet, foraging behaviour, habitat and nesting), nine linear
+measurement variables for the full dataset (\texttt{mor\_ton}), twenty for a subset of 110
+species (\texttt{mor\_tri}), and a time-calibrated phylogeny of all species. Genus sizes are
+very uneven: 39 genera contain a single species, while \emph{Camponotus} contains 37.
+
+\paragraph{Labels.} The ecological traits are multi-label: between 24\% (foraging) and 65\%
+(habitat) of the species have more than one category, for example a species that nests both
+in the ground and in leaf litter. We split every entry into its categories and encode each
+trait as a set of binary labels, one per category. Following the supervisors, the
+undocumented habitat codes \texttt{Ge} and \texttt{UU} are treated as missing, \texttt{TDF.GR}
+is split into \texttt{TDF} and \texttt{GR}, and the habitat code \texttt{AA} (agricultural
+areas) is renamed to \texttt{AgA} so that it cannot be confused with army ants in foraging. A category with
+fewer than 10 species is dropped to limit sparsity across the five folds
+(in \texttt{mor\_ton}: diet \texttt{Ex}, foraging \texttt{RD}, nesting \texttt{NOM}, habitat
+\texttt{BF} and \texttt{TU}; more categories fall below the threshold among the 110 species of
+\texttt{mor\_tri}). A species left without any category is removed from that trait only.
+Fine-grained habitat predictions were weak. Following the supervisors' advice, we also grouped the habitat categories into
+closed (forests), open (grassland, scrub, desert, tundra, coast), human-modified (urban, agricultural)
+and riparian habitats, which also recovers the rare categories \texttt{BF} and \texttt{TU}.
+
+\paragraph{Features.} All measurements are log-transformed. A value of zero means that the
+structure is recorded as absent. Eye length is zero in 8 of 343 \texttt{mor\_ton} species
+and in none of the 110 \texttt{mor\_tri} species. Postpetiole length is zero in 53 of the
+110 \texttt{mor\_tri} species. Before splitting, zeros are replaced with the smallest
+positive value of the trait in the corresponding dataset and flagged with a binary
+indicator. Total body length is missing for 107 of the 343 species in \texttt{mor\_ton}
+and is not used there. Two values that were copied wrongly from the literature, as confirmed
+by the supervisors, are set to missing. The remaining missing values (82 cells in
+\texttt{mor\_ton}, 17 in \texttt{mor\_tri}) are imputed with the median of the training fold
+inside each model pipeline, together with feature scaling fitted on the training fold.
+For the trait analysis we also use size-corrected features, where
+each trait is divided by Weber's length, a standard proxy for body size, and logged. The log 
+Weber's length is kept as the only size variable. As phylogenetic features we use the first 
+ten principal coordinates of the patristic distances between the 343 tips of the tree. 
+They are computed from the tree alone, never from the labels.
+
+\paragraph{Evaluation.} Closely related species tend to look and live alike, so with a random
+split a model can score well by recognising relatives rather than by learning how morphology
+relates to ecology. Therefore we used \emph{genus-blocked} cross-validation: 5-fold
+cross-validation in which all species of a genus are in the same fold, so that every test
+species belongs to a genus never seen in training. To spread rare categories over the folds,
+each species is stratified by its rarest category. We repeat the split with 3 random seeds and
+report the mean and standard deviation over the 15 folds. A stratified random 5-fold
+cross-validation with the same seeds measures how much a model gains from relatives. We
+report three main metrics. Macro-F1 averages the defined per-label F1 scores, weighting
+rare and common categories equally. Balanced accuracy averages sensitivity and specificity,
+giving 0.5 for constant predictions when both classes are present. Macro-F1 and balanced
+accuracy use a decision threshold of 0.5 for the main comparisons. PR-AUC uses continuous
+scores and is computed as average precision, with label prevalence as its baseline. Balanced
+accuracy and PR-AUC are averaged over labels with both classes present in the test fold.
+The evaluation also calculates macro-precision and macro-recall. We train one classifier per
+label and use a constant prediction when the training labels are constant. Hyperparameters
+are tuned on the training species of each outer fold (nested cross-validation).

@@ -1,0 +1,85 @@
+% ============================================================================
+% main.tex : MAIN FILE of the report. It only holds the preamble, title, abstract and
+% the \input lines; the text lives in sections/ (one file per section and owner).
+% ============================================================================
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage{hyperref}
+\usepackage{graphicx}   % For figure environment
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\graphicspath{{../figures/}}
+
+% numbers used in the abstract and text, written by experiments/make_report_numbers.py
+\input{generated/numbers}
+
+% include a figure from ../figures, or a grey box if it has not been generated yet
+\newcommand{\safefig}[2][\columnwidth]{%
+  \IfFileExists{../figures/#2.png}{\includegraphics[width=#1]{#2}}%
+  {\fbox{\parbox{#1}{\centering\small missing figure: \detokenize{#2}}}}}
+
+\begin{document}
+\title{How well does ant morphology predict ecology on unseen genera?}
+
+\author{
+  {\small Yilin Fang, Yuet Wah CHAN, Li Lynn Sheryl Phoa}\enspace
+  {\footnotesize\textbar}\enspace
+  {\footnotesize\textit{EPFL, CS-433 Machine Learning}}
+}
+
+\maketitle
+
+\begin{abstract}
+We test whether ant body measurements predict diet, foraging behaviour, habitat and
+nesting on unseen genera. We compare six model families using nine traits for 343
+species and twenty traits for a subset of 110 species. Class-balanced logistic
+regression reaches balanced accuracies of \tonBestBA{} and \triBestBA{} and macro-F1
+scores of \tonBestMacro{} and \triBestMacro{}, compared with \tonAllPos{} and
+\triAllPos{} for the always-positive macro-F1 baseline. Morphology gives modest
+predictive signal for diet, foraging and nesting, with habitat scores near chance.
+Eye measurements rank first for diet and among the top two for foraging.
+In \texttt{mor\_ton}, \tonGroupsMin{} to \tonGroupsMax{} groups reach 95\% of
+the all-trait macro-F1. Phylogenetic features give mixed results on unseen genera.
+\end{abstract}
+
+% ---------------- counted in the 4 pages ----------------
+\begingroup
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\input{sections/01_introduction}      
+\input{sections/02_data_evaluation}   
+\input{sections/03_models_results}    
+\input{sections/03b_phylogeny}        
+\input{sections/04_trait_importance}  
+\input{sections/05_discussion}        
+\input{sections/06_conclusion}
+\label{page:main-report-end}
+
+\endgroup
+% Resolve the conclusion page on a subsequent LaTeX pass without forcing a page break.
+\ifnum\getpagerefnumber{page:main-report-end}>4\relax
+  \PackageError{report}{The main report exceeds four pages}
+    {Fit the main text in four pages before the references.}
+\fi
+
+% ---------------- not counted in the 4 pages ----------------
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\input{sections/07_ethics}
+
+\onecolumn
+\appendices
+\input{sections/08_appendix_llm}
+
+\clearpage
+\input{sections/09_appendix_ethics_canvas}
+
+\clearpage
+\input{sections/10_appendix_traits}
+
+\clearpage
+\input{sections/11_appendix_phylogeny}
+
+\end{document}

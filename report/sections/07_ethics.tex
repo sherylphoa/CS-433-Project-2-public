@@ -1,0 +1,21 @@
+\section{Ethical risks}
+
+Conservation staff and invasive-species managers could use predictions about poorly known ant
+species to prioritise field surveys or interventions. Incorrect predictions could divert limited
+resources away from sites or species that need attention. The consequences depend on how the
+predictions are used and would be most serious if a decision were made without field verification.
+Our held-out-genus evaluation suggests that errors would be common in that setting. Mean balanced
+accuracy was \tonBestBA{} and \triBestBA{} on the two datasets, with 0.5 as the chance baseline.
+For habitat, balanced accuracy was \tonBAHabitat{} and \triBAHabitat{}. Riparian habitat was the
+most frequently missed broad habitat category, and coverage differed across genera, with 39 genera
+represented by a single species. These results help identify where errors are likely. We did
+not study how often practitioners would adopt the predictions in their decisions.
+
+To reduce the risk, we evaluate on held-out genera, report trivial baselines and the
+variation across folds, and present predictions as hypotheses for field verification. We document
+label cleaning so that readers can see which categories were retained, dropped or grouped. The
+lab requested that its data remain private. The current checkout ignores the source dataset and
+writes per-species predictions to an ignored directory. A history audit identified earlier
+revisions containing the dataset and exploration notebook outputs. Those copies must be resolved
+before any public release. The Digital Ethics Canvas (Appendix~\ref{app:canvas}) records these
+risks and mitigations.

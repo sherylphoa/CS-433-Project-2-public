@@ -1,0 +1,38 @@
+% Draft introduction (about 0.5 page). Answers: what problem, why it matters,
+% how our method helps, what we found before vs after.
+\section{Introduction}
+
+Ants are among the most diverse terrestrial animals, with more than 14\,000 described
+species occupying a wide range of niches~\cite{sosiak2021}. How an ant lives, that is, what
+it eats, where it forages, which habitats it lives in and where it nests, is
+reflected in its body. Species that share a way of life often share body characteristics, even
+when they are not closely related~\cite{sosiak2021,galban2026}. This matters for two
+reasons. First, ecological information has to be collected through field observation and
+the literature, which is not available for every species, whereas morphological
+measurements can be taken from museum specimens. A model that predicts ecology from
+morphology could help to generate hypotheses for poorly known species. Second, such a
+model shows which body parts carry ecological information, and therefore how many
+measurements future studies really need.
+
+Sosiak and Barden~\cite{sosiak2021} showed that random forests predict ecological niches of
+ants from 17 linear measurements with 77--85\% accuracy. We build on this question with
+data from the supervising lab: 343 species with 9 morphological traits
+(\texttt{mor\_ton}) and a subset of 110 species with 20 traits (\texttt{mor\_tri}),
+together with four ecological traits (diet, foraging behaviour, habitat, nesting) and a
+phylogenetic tree. Our contributions are:
+\begin{itemize}
+  \item four separate multi-label prediction tasks, one per ecological trait, evaluated with
+  macro-F1, balanced accuracy and area under the precision--recall curve
+  (PR-AUC, computed as average precision)
+  \item an evaluation on \emph{held-out genera}, because closely related species look and live
+  alike and a model could otherwise score well just by recognising relatives
+  \item a comparison of six model families on both datasets, including a fair comparison of 9
+  versus 20 traits on the same species
+  \item trait importance and forward selection that answer how few traits are enough
+  \item a test of whether phylogenetic information adds to morphology
+\end{itemize}
+Held-out genera are a hard test. Our best models reach a balanced accuracy of \tonBestBA{}
+(9 traits) and \triBestBA{} (20 traits), where 0.5 is chance, and a macro-F1 of \tonBestMacro{} and
+\triBestMacro{}. These scores are modest: a classifier that simply predicts every label already
+reaches a macro-F1 of \tonAllPos{} and \triAllPos{}, so we always report such baselines next to the
+models (Section~\ref{sec:models}).

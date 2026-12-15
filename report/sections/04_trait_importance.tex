@@ -1,0 +1,46 @@
+\section{Which traits matter, and how few are enough?}
+
+\paragraph{Correlated traits.} All morphological measurements scale with body size: on the raw
+measurements the traits form a single group of correlated traits ($|\rho|>0.8$), so no trait
+could be told apart from body size. We therefore use size-corrected traits (each trait divided
+by Weber's length and logged, plus log Weber's length as the only size variable). Traits that
+still correlate above 0.8 are treated as one group: head width and length in
+\texttt{mor\_ton}; head length with total lateral head length, and eye length with eye width,
+in \texttt{mor\_tri}. The threshold of 0.8 is a common rule of thumb for strong correlation. It 
+is borderline in \texttt{mor\_ton}, where head width and length correlate
+at $\rho=0.81$. A threshold of 0.9 leaves the traits separate, while 0.7 groups pronotum
+width with the head measurements.
+
+\paragraph{Permutation importance.} For every held-out genus fold we fit the model on the
+training fold, shuffle one trait group in the test species and record the drop in
+macro-F1, with 10 shuffles per group, repeated over 3 CV seeds. We use default balanced
+logistic regression; its tuned variant scores the same within the standard deviation (Table~\ref{tab:models}).
+Appendix~\ref{app:traits} lists the top groups (Table~\ref{tab:importance}) and shows all of them
+for both datasets (Figs.~\ref{fig:importance} and~\ref{fig:importance_tri}). Eye length in
+\texttt{mor\_ton} and the eye length and width group in \texttt{mor\_tri} produce the largest
+mean drop in macro-F1 for diet. For foraging, eye measurements have nearly the same mean
+importance as the leading group in each dataset, the head measurements in \texttt{mor\_ton}
+and metafemur length in \texttt{mor\_tri}.
+Importances are small and noisy: most are within one standard deviation of zero, so we only interpret the
+largest differences, and not at all those for habitat, which the models barely predict.
+
+\paragraph{Trait reduction.} We run forward selection inside each training fold: starting
+with no trait, we add the group that gives the best macro-F1 in an inner genus-blocked CV
+on the training species only, and score the held-out genera after every step. The choice of
+traits never sees the test species of its fold. Table~\ref{tab:reduction} and
+Fig.~\ref{fig:reduction} (Appendix~\ref{app:traits}) show how many groups reach 95\% of the all-trait
+macro-F1: \tonGroupsMin{} to \tonGroupsMax{} of 7 groups for \texttt{mor\_ton} and \triGroupsMin{} to
+\triGroupsMax{} of 18 for \texttt{mor\_tri}. Table~\ref{tab:stability} reports how often each leading
+group appears among the first three choices and its mean rank when selected. The exact numbers
+should not be over-interpreted. The two datasets differ in the traits on offer (20 against 8), in the species
+and in the labels (fewer categories survive the 10-species rule in \texttt{mor\_tri}). In \texttt{mor\_tri}
+the target-specific curves show how little the held-out score can change as more measurements are
+added. The 95\% point summarises these curves and depends on the score of the all-trait model.
+
+\paragraph{Comparison with earlier work.}
+We build on Sosiak and Barden's linear measurements and size
+correction~\cite{sosiak2021}. We extend the design to multi-label ecology and
+macrohabitat, evaluate on held-out genera, and test phylogenetic coordinates as
+predictors. Sosiak and Barden used phylogeny to select traits before fitting
+models. Section~\ref{sec:discussion} compares the trait rankings and explains
+why the performance measures differ.

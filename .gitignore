@@ -1,0 +1,39 @@
+# --- Private data: never commit (the supervisors asked for this) ---
+data/*
+!data/.gitkeep
+*.[Rr][Dd][Aa][Tt][Aa]
+*.[Rr][Dd][Aa]
+*.[Rr][Dd][Ss]
+.Rhistory
+
+# --- Per-species outputs reveal the private labels: keep them out of git ---
+results/private/
+
+# --- Saved models stay local unless the lab approves a specific release ---
+models/*
+!models/.gitkeep
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# --- Personal scratch work (notebooks, tests) ---
+scratch/
+
+# --- macOS / editors ---
+.DS_Store
+.vscode/
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

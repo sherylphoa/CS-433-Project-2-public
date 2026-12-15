@@ -1,0 +1,12 @@
+# Tested with Python 3.10.12. Exact versions, so everyone gets the same results.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2    # 1.4+: RandomForest accepts NaN; StratifiedGroupKFold needs 1.0+
+matplotlib==3.10.9
+rdata==0.11.2          # reads mor_eco.RData (pyreadr fails on the phylogenetic tree)
+joblib==1.6.0          # saving the final models
+
+# Optional, add only if the team decides to use them:
+# lightgbm>=4.0        # Part B, if used instead of HistGradientBoostingClassifier
+# ipykernel>=6.0       # only needed to run notebooks in VS Code

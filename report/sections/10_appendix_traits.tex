@@ -1,0 +1,38 @@
+\section{Trait analysis details}\label{app:traits}
+\suppressfloats[t]
+
+% Place the generated tables below the heading in this single-column appendix.
+\begingroup
+\renewenvironment{table*}[1][]{\begin{table}[!hbp]}{\end{table}}
+\input{generated/table_reduction}
+\input{generated/table_importance}
+\input{generated/table_stability}
+\endgroup
+
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_importance_ton_logistic_regression}
+\caption{Importance of each trait group (drop in macro-F1 when shuffled) for the four
+ecological traits, \texttt{mor\_ton}, size-corrected traits, held-out genera, balanced logistic regression. Grey
+italic values are within one standard deviation of zero.}
+\label{fig:importance}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_importance_tri_logistic_regression}
+\caption{As Fig.~\ref{fig:importance} for \texttt{mor\_tri} (18 trait groups).}
+\label{fig:importance_tri}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{fig_trait_reduction_ton_logistic_regression}\hfill
+\includegraphics[width=0.48\textwidth]{fig_trait_reduction_tri_logistic_regression}
+\caption{Macro-F1 on held-out genera against the number of trait groups chosen by forward selection,
+\texttt{mor\_ton} (left) and \texttt{mor\_tri} (right, first 8 steps and all 18 groups), balanced logistic
+regression. Stars mark the fewest groups reaching 95\% of the all-trait score; bands show the standard deviation.}
+\label{fig:reduction}
+\end{figure}

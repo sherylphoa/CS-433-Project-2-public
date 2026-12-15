@@ -1,0 +1,67 @@
+% Owner: B
+\section{Models and main results}\label{sec:models}
+
+\input{generated/table_models}
+\input{generated/table_skill}
+
+\paragraph{Models and tuning.}
+We trained one binary classifier per label. We compared a most-frequent-class
+baseline, class-balanced logistic regression, random forest,
+histogram gradient boosting, $k$-nearest neighbours and an RBF support vector
+machine using scikit-learn. Median imputation and, for
+logistic regression, kNN and SVM, standardisation were fitted on the training
+data. We used each classifier's default decision rule, with a probability
+threshold of $0.5$ for logistic regression. For tuned logistic regression,
+we selected $C$ from $\{0.01,0.1,1,10,100\}$. For the forest, the grid covered
+maximum depth $\{5,10,\mathrm{unlimited}\}$ and minimum leaf size
+$\{1,3,5\}$. For boosting, it covered maximum leaf count $\{7,15,31\}$
+and minimum leaf size $\{5,10,20\}$. We selected one configuration per
+ecological target by mean macro-F1 in three inner genus-held-out folds and
+refit it on the outer training split. Section~\ref{sec:data} defines the evaluation metrics.
+
+\paragraph{Baselines.}
+The most-frequent-class baseline rarely predicts positive labels.
+The always-positive baseline predicts every label for every species, and
+the stratified-random baseline samples each label at its training frequency.
+The always-positive macro-F1 of \tonAllPos{} on \texttt{ton} and \triAllPos{}
+on \texttt{tri} gives context for the model scores. Table~\ref{tab:skill}
+also shows balanced accuracy by target.
+
+\paragraph{Model and feature comparisons.}
+Table~\ref{tab:models} gives model performance on log morphology.
+Across the four original targets, mean macro-F1 rose from \tonMajority{} to
+\tonBestMacro{} on \texttt{ton} with default balanced logistic regression and
+from \triMajority{} to \triBestMacro{} on \texttt{tri} with the nested-tuned variant.
+Fine habitat remained the weakest target for default logistic regression by
+balanced accuracy. Grouped habitat gave higher macro-F1 and balanced accuracy
+for default logistic regression on both datasets. It also raised the
+majority-class macro-F1 because it changed the label set and prevalence.
+We compare feature sets on the same outer folds and calculate score
+differences per fold. The matched comparison fixes the cohort to the 110
+species with \texttt{tri} measurements and uses the same labels and
+folds for full \texttt{tri}, restricted \texttt{tri}, and matched \texttt{ton}.
+The restricted comparison uses the eight shared measurements retained by
+preprocessing. The comparison within \texttt{tri} isolates the effect of
+adding measurements, while matched \texttt{ton} also changes their source.
+The three matched scores were within 0.007 macro-F1 of each other on
+average across tasks. The size correction changed the strongest raw model's
+mean macro-F1 by less than 0.006 on both datasets.
+
+\paragraph{Generalisation and error analysis.}
+Random cross-validation allows species in the same genus to occur in both
+training and test folds, so we use the genus-held-out scores for the main
+comparison. Random splits raised the mean macro-F1 by 0.055 for \texttt{ton}
+and 0.040 for \texttt{tri}. The tree ensembles had much higher training
+than held-out macro-F1, even after tuning. For the tuned, size-corrected
+logistic model, riparian habitat was the most frequently missed grouped
+habitat on both datasets. We record sample counts with species and genus
+error rates to show when the results are based on few species. Adding
+phylogeny to this model changed mean macro-F1 by \tonPhyloDelta{} on
+\texttt{ton} and \triPhyloDelta{} on \texttt{tri}.
+
+\paragraph{Habitat threshold sensitivity.}
+Selecting a lower threshold inside each training split raised fine-habitat
+macro-F1 by about 0.06 on each dataset. Recall rose, precision fell slightly,
+and balanced accuracy fell to around 0.50. Predicting every label gave
+higher macro-F1 than the tuned threshold. PR-AUC stayed the same because the
+probability rankings were unchanged. The main comparison uses 0.5.

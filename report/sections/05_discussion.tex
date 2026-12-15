@@ -1,0 +1,28 @@
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Do the important traits make biological sense?} Eye length in \texttt{mor\_ton}
+and the eye length and width group in \texttt{mor\_tri} rank first for diet and near the top
+for foraging by mean permutation importance. Sosiak and Barden found that surface and arboreal foragers
+generally had larger eyes than leaf-litter and column-raiding ants, consistent with
+the foraging result~\cite{sosiak2021}. For diet in \texttt{mor\_ton}, mandible length ranks
+second, just ahead of the head measurement group. This is consistent with their observation
+that predators tended to have longer, straighter mandibles than omnivores~\cite{sosiak2021}.
+Metafemur length and the eye measurement group have nearly equal mean importance for
+foraging in \texttt{mor\_tri}. The same study found longer
+metafemora in surface foragers than in other foraging groups~\cite{sosiak2021}. Sosiak and
+Barden found scape length important in their experiments~\cite{sosiak2021}. Its mean
+permutation importance was small in our experiments.
+
+\paragraph{Interpreting the scores.} Held-out genera and sparse labels make the task difficult.
+Fine habitat scores were near chance (balanced accuracy \tonBAHabitat{} and \triBAHabitat{}).
+The always-positive baseline puts macro-F1 in context. Sosiak and Barden's 77--85\% accuracy
+answers a different question because they used single-label niches and out-of-bag evaluation,
+which allows relatives in training and test sets.
+
+\paragraph{Limitations.} The effects are modest and the standard deviation over folds is often as large as
+the difference between traits or models. Only 110 species have 20 traits and 39 of the 90 genera have a single
+species. Rare categories were dropped, labels come from the literature and may be incomplete for species with
+several habitats. The
+two morphology tables disagree for the same species (median difference 7 to 14\%), which may limit the
+comparison of 9 and 20 traits, and two values copied wrongly from the literature had to be set to missing.
+The number of trait groups needed moves by one or two between runs.

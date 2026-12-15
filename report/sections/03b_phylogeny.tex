@@ -1,0 +1,13 @@
+\input{generated/phylo_numbers}
+
+\paragraph{Does the phylogeny add information?} We added the ten phylogenetic coordinates
+(Section~\ref{sec:data}) to the morphological features of balanced logistic regression and
+compared both feature sets on the same folds (Appendix~\ref{app:phylogeny}, Fig.~\ref{fig:phylo}). On unseen genera, the
+effect varied by target. The paired change in macro-F1 ranged from
+\phyloGenusMin{} to \phyloGenusMax{} across the two datasets and five targets, always smaller
+than the standard deviation over folds. Under random cross-validation, where close relatives
+are in the training set, the same features added up to \phyloRandomMax{}
+(\phyloRandomMaxWhere). On unseen genera, the phylogeny alone scored close to morphology
+(within \phyloOnlyGap{} macro-F1). The larger gains under random splits suggest that
+recognising close relatives helps more than adding the tree when evaluating on unseen genera.
+We fixed the number of coordinates at ten.

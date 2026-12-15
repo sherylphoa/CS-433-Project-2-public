@@ -1,0 +1,3 @@
+dataset,model,mean
+ton,logistic_regression,0.3891887022724867
+tri,logistic_regression_tuned,0.42866603808014514
