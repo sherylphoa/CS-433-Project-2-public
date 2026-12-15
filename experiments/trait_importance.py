@@ -49,7 +49,7 @@ def plot_heatmap(mean, std, baselines, dataset, model):
             v, s = mean.iat[i, j], std.iat[i, j]
             noisy = v <= s
             ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=9,
-                    color="0.55" if noisy else ("white" if v > 0.6 * top else "black"),
+                    color="#1f2937" if noisy else ("white" if v > 0.6 * top else "black"),
                     style="italic" if noisy else "normal")
     ax.spines[:].set_visible(False)
     fig.colorbar(im, ax=ax, shrink=0.8, label="drop in macro-F1 when the trait is shuffled")
