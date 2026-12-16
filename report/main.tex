@@ -24,7 +24,7 @@
 \title{How well does ant morphology predict ecology on unseen genera?}
 
 \author{
-  {\small Yilin Fang, Yuet Wah CHAN, Li Lynn Sheryl Phoa}\enspace
+  {\small Yilin Fang, Yuet Wah Chan, Li Lynn Sheryl Phoa}\enspace
   {\footnotesize\textbar}\enspace
   {\footnotesize\textit{EPFL, CS-433 Machine Learning}}
 }
@@ -32,16 +32,17 @@
 \maketitle
 
 \begin{abstract}
-We test whether ant body measurements predict diet, foraging behaviour, habitat and
+We test whether ant morphological measurements predict diet, foraging behaviour, habitat and
 nesting on unseen genera. We compare six model families using nine traits for 343
-species and twenty traits for a subset of 110 species. Class-balanced logistic
-regression reaches balanced accuracies of \tonBestBA{} and \triBestBA{} and macro-F1
-scores of \tonBestMacro{} and \triBestMacro{}, compared with \tonAllPos{} and
-\triAllPos{} for the always-positive macro-F1 baseline. Morphology gives modest
+species and twenty traits for a subset of 110 species. At a 0.5 threshold,
+class-balanced logistic regression reaches mean macro-F1 of \tonBestMacro{} and \triBestMacro{},
+below the \tonAllPos{} and \triAllPos{} of a classifier that predicts every label. Its continuous
+scores still rank species better than chance, with mean PR-AUC of \tonBestAP{} and \triBestAP{}
+against prevalence baselines of \tonAPPrevalence{} and \triAPPrevalence{}. Morphology gives modest
 predictive signal for diet, foraging and nesting, with habitat scores near chance.
 Eye measurements rank first for diet and among the top two for foraging.
-In \texttt{mor\_ton}, \tonGroupsMin{} to \tonGroupsMax{} groups reach 95\% of
-the all-trait macro-F1. Phylogenetic features give mixed results on unseen genera.
+In the dataset with nine traits for 343 species, \tonGroupsMin{} to \tonGroupsMax{} groups of
+correlated traits reach 95\% of the all-trait macro-F1. Adding phylogenetic features gives no clear gain on unseen genera.
 \end{abstract}
 
 % ---------------- counted in the 4 pages ----------------
