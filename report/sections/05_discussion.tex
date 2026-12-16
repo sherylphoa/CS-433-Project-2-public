@@ -13,13 +13,13 @@ metafemora in surface foragers than in other foraging groups~\cite{sosiak2021}. 
 Barden found scape length important in their experiments~\cite{sosiak2021}. Its mean
 permutation importance was small in our experiments.
 
-\paragraph{Interpreting the scores.} Held-out genera and sparse labels make the task difficult.
+\paragraph{Interpreting the scores} Held-out genera and sparse labels make the task difficult.
 Fine habitat scores were near chance (balanced accuracy \tonBAHabitat{} and \triBAHabitat{}).
-The always-positive baseline puts macro-F1 in context. Sosiak and Barden's 77--85\% accuracy
+The model ranks species better than chance (PR-AUC above prevalence), but its labels at 0.5 do not beat predicting every label. Sosiak and Barden's 77--85\% accuracy
 answers a different question because they used single-label niches and out-of-bag evaluation,
 which allows relatives in training and test sets.
 
-\paragraph{Limitations.} The effects are modest and the standard deviation over folds is often as large as
+\paragraph{Limitations} The effects are modest and the standard deviation over folds is often as large as
 the difference between traits or models. Only 110 species have 20 traits and 39 of the 90 genera have a single
 species. Rare categories were dropped, labels come from the literature and may be incomplete for species with
 several habitats. The
