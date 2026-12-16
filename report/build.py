@@ -18,8 +18,8 @@ NUMBERS = HERE.parent / "experiments" / "make_report_numbers.py"
 NEEDED = ["main.tex", "references.bib", "IEEEtran.cls", "IEEEtran.bst"]
 
 
-def run(cmd):
-    return subprocess.run(cmd, cwd=HERE, capture_output=True, text=True)
+def run(cmd, cwd=HERE):
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
 
 
 def write_numbers():
