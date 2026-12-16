@@ -1,12 +1,13 @@
 \section{Conclusion}
 
-We asked whether the ecology of an ant species can be predicted from a few body measurements, and tested
+We asked whether the ecology of an ant species can be predicted from a few morphological measurements, and tested
 this on genera never seen in training. Balanced logistic regression reaches a balanced accuracy of \tonBestBA{}
 (9 traits) and \triBestBA{} (20 traits) against 0.5 for chance, and a macro-F1 of \tonBestMacro{} and
-\triBestMacro{}, close to the scores of a classifier that predicts every label. Habitat scores
+\triBestMacro{} at a 0.5 threshold, below predicting every label (\tonAllPos{}, \triAllPos{}), and a
+PR-AUC of \tonBestAP{} and \triBestAP{}, above prevalence (\tonAPPrevalence{}, \triAPPrevalence{}). Habitat scores
 were near chance. Eye measurements ranked first for diet and among the top two groups for
 foraging in both datasets.
-In \texttt{mor\_ton}, \tonGroupsMin{} to \tonGroupsMax{} groups of correlated traits reached
+With nine traits, \tonGroupsMin{} to \tonGroupsMax{} groups of correlated traits reached
 95\% of the all-trait macro-F1. Adding phylogenetic coordinates yielded no clear gain on
 unseen genera. The repository provides a pipeline to reproduce the analyses with authorised
 access to the data.

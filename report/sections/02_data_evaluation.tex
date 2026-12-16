@@ -3,13 +3,14 @@
 \section{Data and evaluation}
 \label{sec:data}
 
-\paragraph{Data.} The supervising lab provided private data on 343 ant species from 90
+\paragraph{Data} The supervising lab provided private data on 343 ant species from 90
 genera: four ecological traits (diet, foraging behaviour, habitat and nesting), nine linear
 measurement variables for the full dataset (\texttt{mor\_ton}), twenty for a subset of 110
-species (\texttt{mor\_tri}), and a time-calibrated phylogeny of all species. Genus sizes are
-very uneven: 39 genera contain a single species, while \emph{Camponotus} contains 37.
+species (\texttt{mor\_tri}), and a phylogenetic tree of all species. Genus sizes are
+very uneven: 39 genera contain a single species, while \emph{Camponotus} contains 37. In the
+tables and in Section~\ref{sec:models} we shorten the two datasets to \texttt{ton} and \texttt{tri}.
 
-\paragraph{Labels.} The ecological traits are multi-label: between 24\% (foraging) and 65\%
+\paragraph{Labels} The ecological traits are multi-label: between 24\% (foraging) and 65\%
 (habitat) of the species have more than one category, for example a species that nests both
 in the ground and in leaf litter. We split every entry into its categories and encode each
 trait as a set of binary labels, one per category. Following the supervisors, the
@@ -24,7 +25,7 @@ Fine-grained habitat predictions were weak. Following the supervisors' advice, w
 closed (forests), open (grassland, scrub, desert, tundra, coast), human-modified (urban, agricultural)
 and riparian habitats, which also recovers the rare categories \texttt{BF} and \texttt{TU}.
 
-\paragraph{Features.} All measurements are log-transformed. A value of zero means that the
+\paragraph{Features} All measurements are log-transformed. A value of zero means that the
 structure is recorded as absent. Eye length is zero in 8 of 343 \texttt{mor\_ton} species
 and in none of the 110 \texttt{mor\_tri} species. Postpetiole length is zero in 53 of the
 110 \texttt{mor\_tri} species. Before splitting, zeros are replaced with the smallest
@@ -40,7 +41,7 @@ Weber's length is kept as the only size variable. As phylogenetic features we us
 ten principal coordinates of the patristic distances between the 343 tips of the tree. 
 They are computed from the tree alone, never from the labels.
 
-\paragraph{Evaluation.} Closely related species tend to look and live alike, so with a random
+\paragraph{Evaluation} Closely related species tend to share similar traits and ecologies, so with a random
 split a model can score well by recognising relatives rather than by learning how morphology
 relates to ecology. Therefore we used \emph{genus-blocked} cross-validation: 5-fold
 cross-validation in which all species of a genus are in the same fold, so that every test
