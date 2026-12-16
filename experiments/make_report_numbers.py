@@ -97,6 +97,16 @@ def check_consistency(imp, fs):
     return bad
 
 
+def captions_above(folder):
+    """IEEE style puts table captions above the table: move a caption and label written after a
+    single tabular to just before it (tables already in that order are left unchanged)."""
+    pattern = re.compile(r"(\\begin\{tabular\}.*?\\end\{tabular\}\n)(\\caption\{.*?\}\n\\label\{[^}]*\}\n)", re.S)
+    for path in sorted(folder.glob("table_*.tex")):
+        text = path.read_text(encoding="utf-8")
+        if text.count("\\begin{tabular}") == 1:
+            path.write_text(pattern.sub(lambda m: m.group(2) + m.group(1), text), encoding="utf-8")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--models-only", action="store_true",
@@ -134,7 +144,8 @@ def main(argv=None):
         put(f"{ds}APPrevalence", f"{prevalence:.3f}" if prevalence is not None else None)
         best_f1 = overall(comp[comp["dataset"] == ds], "macro_f1", model=mdl) if have else None
         put(f"{ds}BestMacro", f"{best_f1:.3f}" if best_f1 is not None else None)
-        put(f"{ds}BestBA", overall(comp[comp["dataset"] == ds], "balanced_accuracy", model=mdl) if have else None)
+        best_ba = overall(comp[comp["dataset"] == ds], "balanced_accuracy", model=mdl) if have else None
+        put(f"{ds}BestBA", f"{best_ba:.3f}" if best_ba is not None else None)   # headline score: 3 decimals
         ba = trait_means(comp[(comp["dataset"] == ds) & (comp["model"] == mdl)], "balanced_accuracy") if have else {}
         others = [ba[t][0] for t in TRAITS if t != "habitat" and t in ba]
         put(f"{ds}BAHabitat", ba["habitat"][0] if "habitat" in ba else None)
@@ -142,7 +153,8 @@ def main(argv=None):
         put(f"{ds}BAOtherMax", max(others) if others else None)
         majority = None if comp is None else overall(comp[comp["dataset"] == ds], "macro_f1", model="majority")
         put(f"{ds}Majority", f"{majority:.3f}" if majority is not None else None)
-        put(f"{ds}AllPos", None if base is None else overall(base[base["dataset"] == ds], "macro_f1", model="always_positive"))
+        all_pos = None if base is None else overall(base[base["dataset"] == ds], "macro_f1", model="always_positive")
+        put(f"{ds}AllPos", f"{all_pos:.3f}" if all_pos is not None else None)   # headline score: 3 decimals
         put(f"{ds}RandomGuess", None if base is None else overall(base[base["dataset"] == ds], "macro_f1", model="stratified_random"))
         if cvc is not None and mdl is not None:
             part = cvc[(cvc["dataset"] == ds) & (cvc["model"] == mdl)]
@@ -202,29 +214,37 @@ def main(argv=None):
     else:
         put("rfTrainMacro", None), put("rfTestMacro", None)
 
-    # table: macro-F1 per model / trait / dataset
+    # tables: macro-F1 per model and trait, one table per dataset (supervisor's suggestion:
+    # mor_ton and mor_tri shown separately), placed together in one float
     if comp is not None:
         both = pd.concat([comp, base]) if base is not None else comp
-        lines = []
-        for model in [m for m in MODEL_ORDER if m in set(both["model"])]:
-            cells = []
-            for ds in ("ton", "tri"):
+        head = "Model & " + " & ".join(TRAIT_NAMES[t] for t in TRAITS) + " & Mean & Grouped habitat"
+        captions = {
+            "ton": ("Macro-F1 on held-out genera, \\texttt{mor\\_ton} (9 traits, 343 species; mean $\\pm$ "
+                    "std over folds and seeds; raw log traits). ``Mean'' is the mean over the four "
+                    "ecological traits, the criterion used to pick the best model.", "tab:models"),
+            "tri": ("As Table~\\ref{tab:models}, for \\texttt{mor\\_tri} (20 traits, 110 species).",
+                    "tab:models_tri"),
+        }
+        blocks = []
+        for ds in ("ton", "tri"):
+            lines = []
+            for model in [m for m in MODEL_ORDER if m in set(both["model"])]:
                 part = both[(both["dataset"] == ds) & (both["model"] == model) & (both["cv_type"] == "genus")
                             & (both["feature_set"] == "raw")]
                 tm = trait_means(part, "macro_f1")
-                cells += [cell(tm.get(t)) for t in TRAITS]
+                cells = [cell(tm.get(t)) for t in TRAITS]
                 cells += [cell(overall(part, "macro_f1"), pm=False), cell(tm.get("habitat_grouped"))]
-            lines.append(f"{NICE_NAME.get(model, tex(model))} & " + " & ".join(cells) + r" \\")
-        head = " & ".join(TRAIT_NAMES[t] for t in TRAITS) + " & Mean & Grouped habitat"
+                lines.append(f"{NICE_NAME.get(model, tex(model))} & " + " & ".join(cells) + r" \\")
+            caption, label = captions[ds]
+            # IEEE style: table captions go above the table, so each caption sits on its own table
+            blocks.append(f"\\caption{{{caption}}}\n\\label{{{label}}}\n"
+                          + "\\begin{tabular}{l" + "c" * 6 + "}\n\\toprule\n" + head + "\\\\\n\\midrule\n"
+                          + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
         (OUT / "table_models.tex").write_text(
             "% generated by experiments/make_report_numbers.py; do not edit\n"
-            "\\begin{table*}[t]\\centering\\scriptsize\\setlength{\\tabcolsep}{2pt}\n"
-            "\\resizebox{\\textwidth}{!}{\\begin{tabular}{l" + "c" * 12 + "}\n\\toprule\n"
-            " & \\multicolumn{6}{c}{\\texttt{mor\\_ton}} & \\multicolumn{6}{c}{\\texttt{mor\\_tri}}\\\\\n"
-            f"Model & {head} & {head}\\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}}\n"
-            "\\caption{Macro-F1 on held-out genera (mean $\\pm$ std over folds and seeds; raw log traits). "
-            "``Mean'' is the mean over the four ecological traits, the criterion used to pick the best model.}\n"
-            "\\label{tab:models}\n\\end{table*}\n")
+            "\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}\n"
+            + blocks[0] + "\\vspace{10pt}\n" + blocks[1] + "\\end{table*}\n")
 
     # table: best model against the always-positive baseline
     if comp is not None and base is not None and best is not None:
@@ -235,14 +255,20 @@ def main(argv=None):
                 f1 = trait_means(comp[(comp["dataset"] == ds) & (comp["model"] == mdl)], "macro_f1").get(t)
                 ba = trait_means(comp[(comp["dataset"] == ds) & (comp["model"] == mdl)], "balanced_accuracy").get(t)
                 ap = trait_means(base[(base["dataset"] == ds) & (base["model"] == "always_positive")], "macro_f1").get(t)
-                lines.append(f"{ds} & {TRAIT_NAMES[t]} & {cell(f1)} & {cell(ap)} & {cell(ba)} \\\\")
+                genus_raw = dict(cv_type="genus", feature_set="raw")
+                pr = trait_means(comp[(comp["dataset"] == ds) & (comp["model"] == mdl)], "pr_auc", **genus_raw).get(t)
+                prev = trait_means(base[(base["dataset"] == ds) & (base["model"] == "always_positive")],
+                                   "pr_auc", **genus_raw).get(t)
+                lines.append(f"{ds} & {TRAIT_NAMES[t]} & {cell(f1)} & {cell(ap)} & {cell(pr)} & {cell(prev)} & {cell(ba)} \\\\")
         (OUT / "table_skill.tex").write_text(
             "% generated by experiments/make_report_numbers.py; do not edit\n"
-            "\\begin{table}[t]\\centering\\scriptsize\\setlength{\\tabcolsep}{3pt}\n\\begin{tabular}{llccc}\n\\toprule\n"
-            "Data & Trait & F1 model & F1 all-pos. & Bal. acc. model\\\\\n\\midrule\n"
+            "\\begin{table}[t]\\centering\\scriptsize\\setlength{\\tabcolsep}{2pt}\n\\begin{tabular}{llccccc}\n\\toprule\n"
+            " & & \\multicolumn{2}{c}{Macro-F1} & \\multicolumn{2}{c}{PR-AUC} & Bal. acc.\\\\\n"
+            "Data & Trait & model & all-pos. & model & prevalence & model\\\\\n\\midrule\n"
             + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n"
-            "\\caption{Best model against a classifier that predicts every label (macro-F1), and the "
-            "balanced accuracy of the best model (0.5 = chance). Held-out genera.}\n\\label{tab:skill}\n\\end{table}\n")
+            "\\caption{Best model against the baselines on held-out genera: macro-F1 against a classifier "
+            "that predicts every label, PR-AUC against the label prevalence (the PR-AUC of constant scores), "
+            "and the balanced accuracy of the best model (0.5 = chance).}\n\\label{tab:skill}\n\\end{table}\n")
 
     # ------------------------------------------------------------------ trait importance / reduction (C)
     if imp is not None and fs is not None and stab is not None:
@@ -295,6 +321,7 @@ def main(argv=None):
             for k in ("MacroMin", "MacroMax", "GroupsMin", "GroupsMax"):
                 put(f"{ds}{k}", None)
 
+    captions_above(OUT)
     (OUT / "numbers.tex").write_text("% generated by experiments/make_report_numbers.py; do not edit\n"
                                      + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in macros.items()))
     missing = [k for k, v in macros.items() if v == "??"]
