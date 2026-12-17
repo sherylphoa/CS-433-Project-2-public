@@ -84,9 +84,10 @@ src/
   model_selection.py B: nested tuning grids, label-wise scores
   importance.py      C: grouped permutation importance, forward selection
   plotting.py        C: shared figure style (colours, PNG for slides, PDF for the report)
-experiments/         one script per experiment; each writes CSVs to results/
+experiments/         experiment scripts and helpers
   explore_data.py        C: exploration figures
   compare_models.py      B: model comparison, tuning, random vs genus CV, size correction, 9 vs 20 traits
+  part_b_diagnostics.py  B: paired comparisons, final logistic metrics, private error summaries
   baselines.py           C: always-positive and random-guess baselines
   habitat_threshold.py   B: nested threshold selection for the fine habitat labels
   phylogeny.py           A: does the phylogeny add anything to morphology?
@@ -139,6 +140,10 @@ to regenerate the Part B outputs. The full pipeline already runs both scripts.
 python experiments/compare_models.py
 python experiments/habitat_threshold.py
 ```
+
+`compare_models.py` calls [`part_b_diagnostics.py`](experiments/part_b_diagnostics.py)
+automatically to generate the paired improvements, final logistic regression results,
+and private error summaries.
 
 - **Main comparison.** On both datasets, fit one binary classifier per label for
   diet, foraging, nesting, fine habitat and grouped habitat. Compare the six
