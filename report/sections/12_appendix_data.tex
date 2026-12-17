@@ -1,0 +1,85 @@
+\section{Data description}\label{app:data}
+\suppressfloats[t]
+
+This appendix describes the ecological categories and the morphological measurements provided by the
+supervising lab (Section~II).
+
+\begin{table*}[htbp]\centering\small
+\caption{Ecological traits and their categories (code in brackets). A species can have several categories per trait.
+In our code the habitat code AA (agricultural areas) is renamed AgA, so that it cannot be confused with the foraging
+code AA (army ant). The data also contain the undocumented habitat codes Ge and UU (treated as missing) and TDF.GR
+(split into TDF and GR). Categories with fewer than 10 species are dropped. Grouped habitat: closed = RF, TDF, TF, BF; 
+open = GR, SH, DE, TU, CO; human-modified = UA, AgA; riparian = RZ.}
+\label{tab:ecotraits}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}}
+\toprule
+Diet & Foraging behaviour & Habitat types & Nesting types\\
+\midrule
+omnivorous [Om]\newline
+granivorous [Gr]\newline
+predatory [Pr]\newline
+aphid-tender [Ap]\newline
+extra-floral nectar consumer [Ex]\newline
+scavenger [Sc]\newline
+fungus-growing [Fg]
+&
+mass recruiter [MR]\newline
+group hunter [GH]\newline
+solitary forager [SF]\newline
+homopteran tender [HT]\newline
+army ant [AA]\newline
+raids [RD]\newline
+fungus grower [FG]
+&
+rainforest [RF]\newline
+tropical dry forest [TDF]\newline
+temperate forest [TF]\newline
+boreal forest (taiga) [BF]\newline
+grasslands [GR]\newline
+scrubland [SH]\newline
+tundra [TU]\newline
+riparian zones [RZ]\newline
+desert [DE]\newline
+coastland [CO]\newline
+urban areas [UA]\newline
+agricultural areas [AA]
+&
+canopy [CAN]\newline
+leaf litter [LIT]\newline
+ground [GRO]\newline
+twigs and logs [TAL]\newline
+underground [UND]\newline
+nomad (no nest) [NOM]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]\centering\footnotesize
+\caption{Morphological traits, adapted from Sosiak and Barden~\cite{sosiak2021}. The last column shows which of our
+datasets contain the measurement: ton = \texttt{mor\_ton} (9 traits, 343 species), tri = \texttt{mor\_tri} (20 traits,
+110 species). Our data also contain petiole length (PEL), postpetiole length (PPL) and total body length (TL), which
+are not described in the source table; total length is not used in \texttt{mor\_ton}.}
+\label{tab:morphtraits}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}}
+\toprule
+Trait & Description of measurement & Known ecological significance & In our data\\
+\midrule
+Head width (HW) & Taken in frontal view along widest axis of head capsule excluding eyes & Mandibular musculature of workers (Kaspari 1993); size of spaces workers can move through (Sarty et al. 2006) & ton, tri\\
+Head length (HL) & Medially from anterior margin of clypeus to vertex of head capsule in frontal view & Size of spaces workers can move through (Kaspari and Weiser 1999) & ton, tri\\
+Eye length (EL) & Measured along longest axis of eye & Foraging behaviour and foraging period (Weiser and Kaspari 2006) & ton, tri\\
+Eye width (EW) & Measured along shortest axis of eye & Foraging behaviour and foraging period (Weiser and Kaspari 2006) & tri\\
+Mandible length (lateral profile view) (MLP) & From point of insertion to apical-most tooth of mandible & Diet (Fowler et al. 1991) & tri\\
+Mandible length (frontal view) (MLF) & From point of clypeal insertion to apical-most tooth of mandible & Diet (Fowler et al. 1991) & ton, tri\\
+Anteroposterior eye position (3 measurements taken) (LHL; ELA; ELP) & Taken in lateral view: length from midpoint of eye to anterior clypeal margin (ELA); length of head from midpoint of eye to posterior margin (ELP); total lateral head length (LHL) used to calculate eye position ratios & Foraging and diet (Fowler et al. 1991); habitat stratum (Gibb and Parr 2013) & LHL, ELA: tri (ELP not in our data)\\
+Dorsoventral eye position (3 measurements taken) (HH; EHD; EHV) & Taken in lateral view: height of head from midpoint of eye to dorsal margin of head (EHD); height of head from midpoint of eye to ventral margin of head (EHV); total head height (HH) used to calculate eye position ratios & Related to foraging and diet (Fowler et al. 1991); habitat stratum occupied (Gibb and Parr 2013) & HH, EHD: tri (EHV not in our data)\\
+Scape length (SL) & From antennal socket to distal margin of scape & Chemosensory; detection of pheromone trails (Weiser and Kaspari 2006) & ton, tri\\
+Thorax Weber's length (WL) & Taken in lateral view from the anterodorsal margin of the pronotum to the posteroventral margin of the mesosoma & Established proxy for worker body size (Weber 1938) & ton, tri\\
+Thorax height (TH) & Taken in lateral view & N/A & not in our data\\
+Procoxal length (PL) & From articulation point with propleuron to the distal tip of the procoxa & N/A & tri\\
+Mesosoma height (MH) & Taken at a right angle to Weber's length from the ventral margin of propleuron to dorsal margin of pronotum & N/A & tri\\
+Pronotal width (PW) & Measured at the widest point of the pronotum when viewed dorsally & Body mass of workers (Kaspari and Weiser 1999) & ton, tri\\
+Metafemur length (ML) & Measured from articulation point with trochanter to distal tip of the metafemur & Foraging speed and habitat complexity (Feener et al. 1988) & ton, tri\\
+Abdomen length (AL) & Measured from profile & N/A & tri\\
+\bottomrule
+\end{tabular}
+\end{table*}

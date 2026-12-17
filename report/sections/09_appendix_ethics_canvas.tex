@@ -7,16 +7,16 @@ Lens & Risk identified & Mitigation\\
 \midrule
 Welfare & Wrong predictions may be treated as facts in conservation or invasive-species decisions, although the
 balanced accuracy is only modest and close to chance for habitat. & Present output as hypotheses to check in
-the field. Report uncertainty and baselines. Do not publish per-species predictions.\\
+the field, report uncertainty and baselines. Do not publish per-species predictions.\\
 Fairness & Data favour well-studied genera (39 of 90 genera have one species, one genus has 37). Rare
-categories are dropped. The performance differs between genera. & Genus-blocked evaluation used. Error rates per
-genus and species. List the dropped categories. Grouped habitat recovers rare habitats.\\
-Autonomy & Over-reliance on automated predictions. Tree models are hard to inspect. & Experts stay the
-decision makers. Show baselines and errors. Trait-importance analysis. Code and method are public.\\
+categories are dropped and the performance differs between genera. & Use genus-blocked evaluation, document error rates per
+genus and species, list the dropped categories. Grouped habitat recovers rare habitats.\\
+Autonomy & Over-reliance on automated predictions and tree models are hard to inspect. & Experts stay the
+decision makers. Show baselines and errors, conduct trait-importance analysis and make code and method public.\\
 Privacy & No personal data. The private dataset could leak through the public repository. Per-species
 predictions, notebook outputs and kNN or SVM models that store training rows. & \texttt{data/} and
-\texttt{results/private/} are git-ignored. Only logistic regression models are published. The history is checked
-before the repository is made public. Aggregate results only.\\
+\texttt{results/private/} are git-ignored. Only logistic regression models are published. The public submission repository is separate
+from the working repository and contains only the code, the report and aggregate results.\\
 Sustainability & Low compute (minutes on a laptop CPU). Long-term reproducibility of the results. & Small models
 and few repeats. README with package versions; \texttt{run.py} reproduces every table and figure.\\
 \bottomrule
